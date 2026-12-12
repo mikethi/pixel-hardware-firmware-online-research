@@ -1,0 +1,6 @@
+implementation_id	repository	retrieval_status	tree_revision	notes
+IMPL:OMAMOBILE	derekross/omamobile	retrieved	e698a36418b209f28ed97301628d192c43e965fa	truncated=False
+IMPL:OMAMOBILE_KERNEL	derekross/linux-omamobile	retrieved	228a3870510e1213a6d0335da8438a49ca09bef1	truncated=True
+IMPL:POSTMARKETOS	postmarketOS/pmaports	not-retrieved		No repository tree available
+IMPL:UPSTREAM_LINUX	torvalds/linux	retrieved	c7e6e95444f8ce006354c276220cbcf1948d086a	truncated=True
+IMPL:UBOOT	u-boot/u-boot	retrieved	496cb67596cf83a0c75a9ccf138c6fb4069c730f	truncated=False

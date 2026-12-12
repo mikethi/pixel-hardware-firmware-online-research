@@ -1,0 +1,6 @@
+implementation_id	repository	tag
+IMPL:OMAMOBILE	derekross/omamobile	community-omarchy-mobile
+IMPL:OMAMOBILE_KERNEL	derekross/linux-omamobile	community-kernel
+IMPL:POSTMARKETOS	postmarketOS/pmaports	postmarketos-device-ports
+IMPL:UPSTREAM_LINUX	torvalds/linux	upstream-kernel
+IMPL:UBOOT	u-boot/u-boot	bootloader

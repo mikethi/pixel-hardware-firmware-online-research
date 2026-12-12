@@ -1,0 +1,78 @@
+)]}'
+{
+  "id": "4551a29ba5953424741c08648afbbc0e01b6d60c",
+  "entries": [
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "beee0e66b5667785501e91e8e8caed706b2cda14",
+      "name": "BUILD.bazel"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "1763e1bc942932c4fdab7fbe43f8cab1211a8095",
+      "name": "Kconfig.ext.zuma"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "973feb34f5b2b82dd90223576d2275f56960c7af",
+      "name": "build.config.zuma"
+    },
+    {
+      "mode": 33261,
+      "type": "blob",
+      "id": "18fa0b458bcbedba88ed1289acc06209f5ff5fd8",
+      "name": "build_zuma.sh"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "4ec31612e4ffe00985c0107df22e5c11c9be95ec",
+      "name": "constants.bzl"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "add92b37072516d06f5b9b52b1e93be2a9f76f99",
+      "name": "device.bazelrc"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "69953bedb7313f1859616b5d6c09bde5754db912",
+      "name": "dts"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "dfc4e19c425dc44719aa03cbc57c817ed6df3f5f",
+      "name": "system_dlkm.props.zuma"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "3a275fda14a550ca5d643dfb1f99200d1e83b9fc",
+      "name": "vendor_dlkm.blocklist.zuma"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "19270e6638f6db9cb1aa31c9db3bc2e907c0c5d0",
+      "name": "vendor_dlkm.props.zuma"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "b209e97a7ab492bde4969fdac9aecb3b01acca4f",
+      "name": "vendor_ramdisk.modules.zuma"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "40cf72b35140ed473780f4ad40f64e21249d8370",
+      "name": "zuma_defconfig"
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+)]}'
+{
+  "id": "3980c67103f44f1e1a35811840fdaca90df2fe69",
+  "entries": [
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "49380a618d37aa6bc9f58f62eba0899f02d8ea82",
+      "name": "Android.bp"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "b343f2016834050c3d725c3c06d5048cafc1d8ae",
+      "name": "AndroidProducts.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "316b4eb5a9efcd179f1b1715644eb65829ca2efa",
+      "name": "NOTICE"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "1129dfd55dd08f2a08ab502d8e42f149efa0a0c7",
+      "name": "OWNERS"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "37ebb5e76b0ebd3d9767cdbd38c93f4caffa0096",
+      "name": "PREUPLOAD.cfg"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "275ba70d65b5fd7bea11868eceb0f3c2499c156d",
+      "name": "aosp_husky.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "06a5db03f950776ee097955a1f56bd4ea14680dd",
+      "name": "aosp_husky_fullmte.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "50a3f3f844d94656e2507c1da978a359ee8437e5",
+      "name": "aosp_husky_pgagnostic.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "2576e6d65dda7d200b795e6b2f8bf023457379f3",
+      "name": "aosp_ripcurrent.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "b7dc289eaa0d6b34b8977302bca34db3864889a1",
+      "name": "aosp_ripcurrent_fullmte.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "1b6cfd4faa23a0ee5ef46a32f7713375a69bb019",
+      "name": "aosp_shiba.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "8f31bd5483c5be6862729ecf58704d28b77e4f42",
+      "name": "aosp_shiba_fullmte.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "208ee17cd0efe8f35067b31fddf5f5860935c359",
+      "name": "aosp_shiba_pgagnostic.mk"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "7f0258742e2fc391e0ffe47f423de7945423c3f4",
+      "name": "audio"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "d0c3134bbaf33fdc26a24d650f6975ae3786990f",
+      "name": "bluetooth"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "6b1d01c2a8cde74b028bc8539b22a7f8106d6f49",
+      "name": "board-info.txt"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "bb576db931513ce5f0890434390f23841ebb551d",
+      "name": "camera"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "2a1ff53f50e1170ae79f7f3fedafd8bcaafffbfe",
+      "name": "conf"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "efd2b95b2cf7bd616cdc0d2c5a8a65b9387d5955",
+      "name": "device-husky.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "d22ebca7c3a6b726953758e04d1f5fb285674c89",
+      "name": "device-ripcurrent.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "f8bcaed9c59a99ac8560e4ff5d38cd84f8ed5e4c",
+      "name": "device-shiba.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "330754044e59434d816e2250bdce3f0b7859500b",
+      "name": "device-shusky-common.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "a5e604b061f879f49a9ad88cb5a05b0a7f25767f",
+      "name": "display_golden_external_display_cal2.pb"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "39aa5db57e31319107f0d5fa12efb313f96b3b8e",
+      "name": "factory-images_husky"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "560a86874f72ce58511b1c89554f5a1cc8df5168",
+      "name": "factory-images_shiba"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "c44fc7e3800da0379988c684ed43e1d6651317a7",
+      "name": "factory_husky.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "17cf8e827dbc1ea63f6d7642f3fa90d15a3ee4b4",
+      "name": "factory_ripcurrent.mk"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "2564bfecf289127521a3760a3a5f99ad48b32936",
+      "name": "factory_shiba.mk"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "0988b31d684e5382c4223b8821a75c3f772ba509",
+      "name": "husky"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "61489f40da34de0e991f16096d83c56a875773cf",
+      "name": "husky_generic.mk"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "5a144351cb2cb596f3eb778882b6f9d5fb9729fc",
+      "name": "location"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "19617e1e8366e9273d01cad755b41441625b9b84",
+      "name": "nfc"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "793f6518ed185f9194269b1d13a6fa4cb5ff13a8",
+      "name": "perf"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "70e45052c94d18b32b4e5bcb9b835d83504e4e98",
+      "name": "powerstats"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "345d95b7189f60b1a58937f1af98e666d8977fea",
+      "name": "ripcurrent"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "3789f83997df70653c1f064a526bb18868508f8c",
+      "name": "ripcurrent_generic.mk"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "e20e31a26b9410b9ee717001f5ea0df3d2000876",
+      "name": "rro_overlays"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "2615ea4095208929750c8e8eeb971313de13240b",
+      "name": "self-extractors_husky"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "11fe05954d009bc0c3e0ebdf6c5a84654692f230",
+      "name": "self-extractors_shiba"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "547d09a6e6c8cd11a8d27fe8fcb8e79f98502ecf",
+      "name": "shiba"
+    },
+    {
+      "mode": 33188,
+      "type": "blob",
+      "id": "f08b683ee1046af0e16f6bce4d16d07a967a8707",
+      "name": "shiba_generic.mk"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "54a3b410854e99fd3cbb7e50999f50d25dea2fde",
+      "name": "thermal"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "38a64e108641076cf26169366e00e0fe02b84c0d",
+      "name": "uwb"
+    },
+    {
+      "mode": 16384,
+      "type": "tree",
+      "id": "17f12a1d6ac4f15f2e9c6f842808418256ebdd6b",
+      "name": "wifi"
+    }
+  ]
+}

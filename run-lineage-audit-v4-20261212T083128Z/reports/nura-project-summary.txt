@@ -1,0 +1,9 @@
+requested_project=postmarketOS/pmaports
+id=226
+name=pmaports
+path_with_namespace=nura/pmaports
+default_branch=main
+web_url=https://gitlab.nura.eco/nura/pmaports
+last_activity_at=2026-12-12T07:59:24.897Z
+archived=None
+visibility=public

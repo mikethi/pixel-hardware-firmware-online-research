@@ -1,0 +1,601 @@
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:43: echo ============================================================
+============================================================
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:44: echo 'ONLINE HARDWARE / FIRMWARE / IMPLEMENTATION RESEARCH'
+ONLINE HARDWARE / FIRMWARE / IMPLEMENTATION RESEARCH
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:45: echo ============================================================
+============================================================
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:46: echo 'Platform: termux'
+Platform: termux
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:47: echo 'UTC:      20261212T080928Z'
+UTC:      20261212T080928Z
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:48: echo 'Output:   /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z'
+Output:   /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:49: echo
+
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:50: echo 'READ ONLY / ONLINE SOURCES ONLY'
+READ ONLY / ONLINE SOURCES ONLY
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:51: echo 'No local source repositories will be inspected.'
+No local source repositories will be inspected.
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:52: echo 'No firmware binaries will be downloaded.'
+No firmware binaries will be downloaded.
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:53: echo 'No device operations will be performed.'
+No device operations will be performed.
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:54: echo
+
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:56: FAILURES=0
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:57: WARNINGS=0
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:59: for cmd in curl python3 sha256sum
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:60: command -v curl
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:59: for cmd in curl python3 sha256sum
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:60: command -v python3
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:59: for cmd in curl python3 sha256sum
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:60: command -v sha256sum
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:66: ((  FAILURES > 0  ))
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:71: echo '===== ENVIRONMENT ====='
+===== ENVIRONMENT =====
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:72: python3 --version
+Python 3.14.10
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:73: curl --version
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:73: head -n 1
+curl 8.23.0 (aarch64-unknown-linux-android) libcurl/8.23.0 OpenSSL/3.6.5 zlib/1.4 libssh2/1.11.1 nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.19.0
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:74: echo
+
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:108: echo '===== PUBLIC REFERENCE PAGES ====='
+===== PUBLIC REFERENCE PAGES =====
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:110: fetch_url 'Google Pixel hardware specifications' https://support.google.com/pixelphone/answer/7158570 /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-hardware-specifications.html
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=Google Pixel hardware specifications'
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:78: local url=https://support.google.com/pixelphone/answer/7158570
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-hardware-specifications.html
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: Google Pixel hardware specifications'
+FETCH: Google Pixel hardware specifications
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://support.google.com/pixelphone/answer/7158570'
+URL: https://support.google.com/pixelphone/answer/7158570
++ [2026-12-12T08:09:28Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-hardware-specifications.html.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-hardware-specifications.html https://support.google.com/pixelphone/answer/7158570
++ [2026-12-12T08:09:30Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-hardware-specifications.html
++ [2026-12-12T08:09:30Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-hardware-specifications.html.sha256
+cf58bc140e0ead11573ee303a54bdf6fe7424f08200c25bba7107540954562df  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-hardware-specifications.html
++ [2026-12-12T08:09:30Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:30Z] collect-pixel-hardware-firmware-online.sh:115: fetch_url 'Google Pixel driver binaries' https://developers.google.com/android/drivers /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-driver-binaries.html
++ [2026-12-12T08:09:30Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=Google Pixel driver binaries'
++ [2026-12-12T08:09:30Z] collect-pixel-hardware-firmware-online.sh:78: local url=https://developers.google.com/android/drivers
++ [2026-12-12T08:09:30Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-driver-binaries.html
++ [2026-12-12T08:09:30Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:30Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: Google Pixel driver binaries'
+FETCH: Google Pixel driver binaries
++ [2026-12-12T08:09:30Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://developers.google.com/android/drivers'
+URL: https://developers.google.com/android/drivers
++ [2026-12-12T08:09:30Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-driver-binaries.html.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-driver-binaries.html https://developers.google.com/android/drivers
++ [2026-12-12T08:09:31Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-driver-binaries.html.sha256
++ [2026-12-12T08:09:31Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-driver-binaries.html
+49d6ceab23c667af0f266c420cd6c82ab392e3741f183deced66ef5a6da555eb  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-driver-binaries.html
++ [2026-12-12T08:09:31Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:31Z] collect-pixel-hardware-firmware-online.sh:120: fetch_url 'Google Pixel factory images' https://developers.google.com/android/images /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-factory-images.html
++ [2026-12-12T08:09:31Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=Google Pixel factory images'
++ [2026-12-12T08:09:31Z] collect-pixel-hardware-firmware-online.sh:78: local url=https://developers.google.com/android/images
++ [2026-12-12T08:09:31Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-factory-images.html
++ [2026-12-12T08:09:31Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:31Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: Google Pixel factory images'
+FETCH: Google Pixel factory images
++ [2026-12-12T08:09:32Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://developers.google.com/android/images'
+URL: https://developers.google.com/android/images
++ [2026-12-12T08:09:32Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-factory-images.html.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-factory-images.html https://developers.google.com/android/images
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-factory-images.html.sha256
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-factory-images.html
+07f1b953675d42d96998abec4cff5db1f8663c9246eb2c5af8d11c9260f2aa2b  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-factory-images.html
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:125: fetch_url 'Google Pixel full OTA images' https://developers.google.com/android/ota /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-full-ota-images.html
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=Google Pixel full OTA images'
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:78: local url=https://developers.google.com/android/ota
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-full-ota-images.html
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: Google Pixel full OTA images'
+FETCH: Google Pixel full OTA images
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://developers.google.com/android/ota'
+URL: https://developers.google.com/android/ota
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-full-ota-images.html.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-full-ota-images.html https://developers.google.com/android/ota
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-full-ota-images.html.sha256
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-full-ota-images.html
+a5abc24fecad5df720991bfc05d6a655b715ec043c30183c13c976bec29a3b2c  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-full-ota-images.html
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:130: fetch_url 'AOSP Pixel kernel build documentation' https://source.android.com/docs/setup/build/building-pixel-kernels /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-pixel-kernel-build-documentation.html
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=AOSP Pixel kernel build documentation'
++ [2026-12-12T08:09:33Z] collect-pixel-hardware-firmware-online.sh:78: local url=https://source.android.com/docs/setup/build/building-pixel-kernels
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-pixel-kernel-build-documentation.html
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: AOSP Pixel kernel build documentation'
+FETCH: AOSP Pixel kernel build documentation
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://source.android.com/docs/setup/build/building-pixel-kernels'
+URL: https://source.android.com/docs/setup/build/building-pixel-kernels
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-pixel-kernel-build-documentation.html.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-pixel-kernel-build-documentation.html https://source.android.com/docs/setup/build/building-pixel-kernels
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-pixel-kernel-build-documentation.html
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-pixel-kernel-build-documentation.html.sha256
+ede64f00d250c11248fd9ffaabc2dbf5870b034c5fd5260836c89a0a9cd52ac8  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-pixel-kernel-build-documentation.html
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:135: fetch_url 'AOSP device tree bindings documentation' https://docs.kernel.org/devicetree/bindings/ /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-bindings.html
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=AOSP device tree bindings documentation'
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:78: local url=https://docs.kernel.org/devicetree/bindings/
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-bindings.html
++ [2026-12-12T08:09:34Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: AOSP device tree bindings documentation'
+FETCH: AOSP device tree bindings documentation
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://docs.kernel.org/devicetree/bindings/'
+URL: https://docs.kernel.org/devicetree/bindings/
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-bindings.html.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-bindings.html https://docs.kernel.org/devicetree/bindings/
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-bindings.html.sha256
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-bindings.html
+e53d9cac017c46adc96924ecd43c10cdf237bc1dbbc059ca51768af02668e3df  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-bindings.html
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:140: fetch_url 'Linux device tree usage documentation' https://docs.kernel.org/devicetree/usage-model.html /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-usage.html
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=Linux device tree usage documentation'
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:78: local url=https://docs.kernel.org/devicetree/usage-model.html
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-usage.html
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: Linux device tree usage documentation'
+FETCH: Linux device tree usage documentation
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://docs.kernel.org/devicetree/usage-model.html'
+URL: https://docs.kernel.org/devicetree/usage-model.html
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-usage.html.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-usage.html https://docs.kernel.org/devicetree/usage-model.html
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-usage.html
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-usage.html.sha256
+bb3159b74064aa59dc6e2286ba11daeaed6247161b7590dac9737b650696bce8  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-usage.html
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:145: fetch_url 'Omamobile project overview' https://github.com/derekross/omamobile /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-project.html
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=Omamobile project overview'
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:78: local url=https://github.com/derekross/omamobile
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-project.html
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:35Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: Omamobile project overview'
+FETCH: Omamobile project overview
++ [2026-12-12T08:09:36Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://github.com/derekross/omamobile'
+URL: https://github.com/derekross/omamobile
++ [2026-12-12T08:09:36Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-project.html.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-project.html https://github.com/derekross/omamobile
++ [2026-12-12T08:09:37Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-project.html
++ [2026-12-12T08:09:37Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-project.html.sha256
+5bd79f59f4c3a70f4e519b1de215153f88a4b079f08fe3f003f9286af0f7cdd6  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-project.html
++ [2026-12-12T08:09:37Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:37Z] collect-pixel-hardware-firmware-online.sh:150: fetch_url 'Omamobile device matrix' https://github.com/derekross/omamobile/blob/main/docs/DEVICES.md /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-device-matrix.html
++ [2026-12-12T08:09:37Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=Omamobile device matrix'
++ [2026-12-12T08:09:37Z] collect-pixel-hardware-firmware-online.sh:78: local url=https://github.com/derekross/omamobile/blob/main/docs/DEVICES.md
++ [2026-12-12T08:09:37Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-device-matrix.html
++ [2026-12-12T08:09:37Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:37Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: Omamobile device matrix'
+FETCH: Omamobile device matrix
++ [2026-12-12T08:09:37Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://github.com/derekross/omamobile/blob/main/docs/DEVICES.md'
+URL: https://github.com/derekross/omamobile/blob/main/docs/DEVICES.md
++ [2026-12-12T08:09:37Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-device-matrix.html.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-device-matrix.html https://github.com/derekross/omamobile/blob/main/docs/DEVICES.md
++ [2026-12-12T08:09:38Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-device-matrix.html
++ [2026-12-12T08:09:38Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-device-matrix.html.sha256
+a3a536a4ec7bdec406f86e05a81930cd37becff34c2b5f8dc4a4bd9aeec607da  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-device-matrix.html
++ [2026-12-12T08:09:38Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:38Z] collect-pixel-hardware-firmware-online.sh:155: fetch_url 'Omamobile Husky bring-up notes' https://github.com/derekross/omamobile/blob/main/device/husky/NOTES.md /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-husky-notes.html
++ [2026-12-12T08:09:38Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=Omamobile Husky bring-up notes'
++ [2026-12-12T08:09:38Z] collect-pixel-hardware-firmware-online.sh:78: local url=https://github.com/derekross/omamobile/blob/main/device/husky/NOTES.md
++ [2026-12-12T08:09:38Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-husky-notes.html
++ [2026-12-12T08:09:38Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:38Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: Omamobile Husky bring-up notes'
+FETCH: Omamobile Husky bring-up notes
++ [2026-12-12T08:09:39Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://github.com/derekross/omamobile/blob/main/device/husky/NOTES.md'
+URL: https://github.com/derekross/omamobile/blob/main/device/husky/NOTES.md
++ [2026-12-12T08:09:39Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-husky-notes.html.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-husky-notes.html https://github.com/derekross/omamobile/blob/main/device/husky/NOTES.md
++ [2026-12-12T08:09:40Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-husky-notes.html
++ [2026-12-12T08:09:40Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-husky-notes.html.sha256
+08c43ccc650a6e9254d4bf6358ccdb3d9ea6610b042c94d55c7c13304dc4b156  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-husky-notes.html
++ [2026-12-12T08:09:40Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:40Z] collect-pixel-hardware-firmware-online.sh:160: fetch_url 'Omamobile release architecture' https://github.com/derekross/omamobile/blob/main/docs/RELEASES.md /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-release-architecture.html
++ [2026-12-12T08:09:40Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=Omamobile release architecture'
++ [2026-12-12T08:09:40Z] collect-pixel-hardware-firmware-online.sh:78: local url=https://github.com/derekross/omamobile/blob/main/docs/RELEASES.md
++ [2026-12-12T08:09:40Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-release-architecture.html
++ [2026-12-12T08:09:40Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:40Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: Omamobile release architecture'
+FETCH: Omamobile release architecture
++ [2026-12-12T08:09:40Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://github.com/derekross/omamobile/blob/main/docs/RELEASES.md'
+URL: https://github.com/derekross/omamobile/blob/main/docs/RELEASES.md
++ [2026-12-12T08:09:40Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-release-architecture.html.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-release-architecture.html https://github.com/derekross/omamobile/blob/main/docs/RELEASES.md
++ [2026-12-12T08:09:42Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-release-architecture.html
++ [2026-12-12T08:09:42Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-release-architecture.html.sha256
+04dcd2bcc0670e6811d1e209ca24e092639d2d1a99583e92b6ca1a06b99b0188  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-release-architecture.html
++ [2026-12-12T08:09:42Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:42Z] collect-pixel-hardware-firmware-online.sh:165: fetch_url 'Omamobile multi-device roadmap' https://github.com/derekross/omamobile/blob/main/docs/ROADMAP.md /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-roadmap.html
++ [2026-12-12T08:09:42Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=Omamobile multi-device roadmap'
++ [2026-12-12T08:09:42Z] collect-pixel-hardware-firmware-online.sh:78: local url=https://github.com/derekross/omamobile/blob/main/docs/ROADMAP.md
++ [2026-12-12T08:09:42Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-roadmap.html
++ [2026-12-12T08:09:42Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:42Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: Omamobile multi-device roadmap'
+FETCH: Omamobile multi-device roadmap
++ [2026-12-12T08:09:42Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://github.com/derekross/omamobile/blob/main/docs/ROADMAP.md'
+URL: https://github.com/derekross/omamobile/blob/main/docs/ROADMAP.md
++ [2026-12-12T08:09:42Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-roadmap.html.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-roadmap.html https://github.com/derekross/omamobile/blob/main/docs/ROADMAP.md
++ [2026-12-12T08:09:43Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-roadmap.html
++ [2026-12-12T08:09:43Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-roadmap.html.sha256
+979a825bef44919ae57c143ae56295722aaca9aa3b53aeb0996175f57b0f52e1  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-roadmap.html
++ [2026-12-12T08:09:43Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:43Z] collect-pixel-hardware-firmware-online.sh:170: echo
+
++ [2026-12-12T08:09:43Z] collect-pixel-hardware-firmware-online.sh:171: echo '===== GITILES PUBLIC SOURCE REFERENCES ====='
+===== GITILES PUBLIC SOURCE REFERENCES =====
++ [2026-12-12T08:09:43Z] collect-pixel-hardware-firmware-online.sh:173: fetch_url 'AOSP Husky and Shiba device source tree' 'https://android.googlesource.com/platform/device/google/shusky/+/refs/heads/main/?format=JSON' /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-device-google-shusky-tree.json
++ [2026-12-12T08:09:43Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=AOSP Husky and Shiba device source tree'
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:78: local 'url=https://android.googlesource.com/platform/device/google/shusky/+/refs/heads/main/?format=JSON'
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-device-google-shusky-tree.json
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: AOSP Husky and Shiba device source tree'
+FETCH: AOSP Husky and Shiba device source tree
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://android.googlesource.com/platform/device/google/shusky/+/refs/heads/main/?format=JSON'
+URL: https://android.googlesource.com/platform/device/google/shusky/+/refs/heads/main/?format=JSON
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-device-google-shusky-tree.json.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-device-google-shusky-tree.json 'https://android.googlesource.com/platform/device/google/shusky/+/refs/heads/main/?format=JSON'
+curl: (22) The requested URL returned error: 404
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:102: echo FETCH_STATUS=FAILED
+FETCH_STATUS=FAILED
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:103: WARNINGS=1
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:104: rm -f /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-device-google-shusky-tree.json
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:178: fetch_url 'Google GS301/Zuma kernel source tree' 'https://android.googlesource.com/kernel/devices/google/zuma/+/refs/heads/android-gs-shusky-6.1-android16/?format=JSON' /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-zuma-kernel-tree.json
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=Google GS301/Zuma kernel source tree'
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:78: local 'url=https://android.googlesource.com/kernel/devices/google/zuma/+/refs/heads/android-gs-shusky-6.1-android16/?format=JSON'
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-zuma-kernel-tree.json
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: Google GS301/Zuma kernel source tree'
+FETCH: Google GS301/Zuma kernel source tree
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://android.googlesource.com/kernel/devices/google/zuma/+/refs/heads/android-gs-shusky-6.1-android16/?format=JSON'
+URL: https://android.googlesource.com/kernel/devices/google/zuma/+/refs/heads/android-gs-shusky-6.1-android16/?format=JSON
++ [2026-12-12T08:09:44Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-zuma-kernel-tree.json.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-zuma-kernel-tree.json 'https://android.googlesource.com/kernel/devices/google/zuma/+/refs/heads/android-gs-shusky-6.1-android16/?format=JSON'
++ [2026-12-12T08:09:45Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-zuma-kernel-tree.json
++ [2026-12-12T08:09:45Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-zuma-kernel-tree.json.sha256
+81c7a404f3e195cf97a6b23b6812c7466f81f665031d87dd85b254e78b24f45a  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-zuma-kernel-tree.json
++ [2026-12-12T08:09:45Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:45Z] collect-pixel-hardware-firmware-online.sh:183: fetch_url 'Google Shusky kernel source tree' 'https://android.googlesource.com/kernel/devices/google/shusky/+/refs/heads/android-gs-shusky-6.1-android16/?format=JSON' /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-shusky-kernel-tree.json
++ [2026-12-12T08:09:45Z] collect-pixel-hardware-firmware-online.sh:77: local 'name=Google Shusky kernel source tree'
++ [2026-12-12T08:09:45Z] collect-pixel-hardware-firmware-online.sh:78: local 'url=https://android.googlesource.com/kernel/devices/google/shusky/+/refs/heads/android-gs-shusky-6.1-android16/?format=JSON'
++ [2026-12-12T08:09:45Z] collect-pixel-hardware-firmware-online.sh:79: local output=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-shusky-kernel-tree.json
++ [2026-12-12T08:09:45Z] collect-pixel-hardware-firmware-online.sh:81: echo
+
++ [2026-12-12T08:09:45Z] collect-pixel-hardware-firmware-online.sh:82: echo 'FETCH: Google Shusky kernel source tree'
+FETCH: Google Shusky kernel source tree
++ [2026-12-12T08:09:45Z] collect-pixel-hardware-firmware-online.sh:83: echo 'URL: https://android.googlesource.com/kernel/devices/google/shusky/+/refs/heads/android-gs-shusky-6.1-android16/?format=JSON'
+URL: https://android.googlesource.com/kernel/devices/google/shusky/+/refs/heads/android-gs-shusky-6.1-android16/?format=JSON
++ [2026-12-12T08:09:45Z] collect-pixel-hardware-firmware-online.sh:85: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --retry 2 --retry-delay 2 --user-agent Pixel-Hardware-Firmware-Research/1.0 --dump-header /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-shusky-kernel-tree.json.headers --output /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-shusky-kernel-tree.json 'https://android.googlesource.com/kernel/devices/google/shusky/+/refs/heads/android-gs-shusky-6.1-android16/?format=JSON'
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:99: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-shusky-kernel-tree.json
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:99: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-shusky-kernel-tree.json.sha256
+24fb622e605dd342af740c735243ce94378ab86fed03f40bb45429a89e9d0945  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-shusky-kernel-tree.json
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:100: echo FETCH_STATUS=SUCCESS
+FETCH_STATUS=SUCCESS
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:188: echo
+
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:189: echo '===== GITHUB REPOSITORY TREE METADATA ====='
+===== GITHUB REPOSITORY TREE METADATA =====
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:190: echo 'Unauthenticated GitHub API is used; rate limits may apply.'
+Unauthenticated GitHub API is used; rate limits may apply.
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:194: cat
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:203: IFS=$'\t'
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:203: read -r impl repo tag
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:204: [[ implementation_id == implementation_id ]]
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:204: continue
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:203: IFS=$'\t'
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:203: read -r impl repo tag
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:204: [[ IMPL:OMAMOBILE == implementation_id ]]
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:206: safe=derekross__omamobile
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:207: meta=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__omamobile-repository.json
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:208: tree=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__omamobile-recursive-tree.json
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:210: echo
+
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:211: echo 'REPOSITORY: derekross/omamobile'
+REPOSITORY: derekross/omamobile
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:212: echo 'IMPLEMENTATION_TAG: IMPL:OMAMOBILE'
+IMPLEMENTATION_TAG: IMPL:OMAMOBILE
++ [2026-12-12T08:09:46Z] collect-pixel-hardware-firmware-online.sh:214: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --user-agent Pixel-Hardware-Firmware-Research/1.0 https://api.github.com/repos/derekross/omamobile -o /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__omamobile-repository.json
+++ [2026-12-12T08:09:47Z] collect-pixel-hardware-firmware-online.sh:232: python3 - /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__omamobile-repository.json
++ [2026-12-12T08:09:47Z] collect-pixel-hardware-firmware-online.sh:232: branch=main
++ [2026-12-12T08:09:47Z] collect-pixel-hardware-firmware-online.sh:234: [[ -z main ]]
++ [2026-12-12T08:09:47Z] collect-pixel-hardware-firmware-online.sh:240: echo DEFAULT_BRANCH=main
+DEFAULT_BRANCH=main
+++ [2026-12-12T08:09:47Z] collect-pixel-hardware-firmware-online.sh:247: python3 - main
++ [2026-12-12T08:09:47Z] collect-pixel-hardware-firmware-online.sh:247: encoded_branch=main
++ [2026-12-12T08:09:47Z] collect-pixel-hardware-firmware-online.sh:249: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 240 --user-agent Pixel-Hardware-Firmware-Research/1.0 'https://api.github.com/repos/derekross/omamobile/git/trees/main?recursive=1' -o /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__omamobile-recursive-tree.json
++ [2026-12-12T08:09:48Z] collect-pixel-hardware-firmware-online.sh:254: echo TREE_STATUS=SUCCESS
+TREE_STATUS=SUCCESS
++ [2026-12-12T08:09:48Z] collect-pixel-hardware-firmware-online.sh:255: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__omamobile-repository.json /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__omamobile-recursive-tree.json
+57bc804b26d948400ea4df3a6b5c3d4b0a0c608f24350f10ae7a6354b853d914  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__omamobile-repository.json
+737d4e35bce41e4d9a75f772c44d6336263b92c0cbc23b1f1292df9257798c41  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__omamobile-recursive-tree.json
++ [2026-12-12T08:09:49Z] collect-pixel-hardware-firmware-online.sh:203: IFS=$'\t'
++ [2026-12-12T08:09:49Z] collect-pixel-hardware-firmware-online.sh:203: read -r impl repo tag
++ [2026-12-12T08:09:49Z] collect-pixel-hardware-firmware-online.sh:204: [[ IMPL:OMAMOBILE_KERNEL == implementation_id ]]
++ [2026-12-12T08:09:49Z] collect-pixel-hardware-firmware-online.sh:206: safe=derekross__linux-omamobile
++ [2026-12-12T08:09:49Z] collect-pixel-hardware-firmware-online.sh:207: meta=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__linux-omamobile-repository.json
++ [2026-12-12T08:09:49Z] collect-pixel-hardware-firmware-online.sh:208: tree=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__linux-omamobile-recursive-tree.json
++ [2026-12-12T08:09:49Z] collect-pixel-hardware-firmware-online.sh:210: echo
+
++ [2026-12-12T08:09:49Z] collect-pixel-hardware-firmware-online.sh:211: echo 'REPOSITORY: derekross/linux-omamobile'
+REPOSITORY: derekross/linux-omamobile
++ [2026-12-12T08:09:49Z] collect-pixel-hardware-firmware-online.sh:212: echo 'IMPLEMENTATION_TAG: IMPL:OMAMOBILE_KERNEL'
+IMPLEMENTATION_TAG: IMPL:OMAMOBILE_KERNEL
++ [2026-12-12T08:09:49Z] collect-pixel-hardware-firmware-online.sh:214: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --user-agent Pixel-Hardware-Firmware-Research/1.0 https://api.github.com/repos/derekross/linux-omamobile -o /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__linux-omamobile-repository.json
+++ [2026-12-12T08:09:49Z] collect-pixel-hardware-firmware-online.sh:232: python3 - /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__linux-omamobile-repository.json
++ [2026-12-12T08:09:50Z] collect-pixel-hardware-firmware-online.sh:232: branch=omamobile
++ [2026-12-12T08:09:50Z] collect-pixel-hardware-firmware-online.sh:234: [[ -z omamobile ]]
++ [2026-12-12T08:09:50Z] collect-pixel-hardware-firmware-online.sh:240: echo DEFAULT_BRANCH=omamobile
+DEFAULT_BRANCH=omamobile
+++ [2026-12-12T08:09:50Z] collect-pixel-hardware-firmware-online.sh:247: python3 - omamobile
++ [2026-12-12T08:09:50Z] collect-pixel-hardware-firmware-online.sh:247: encoded_branch=omamobile
++ [2026-12-12T08:09:50Z] collect-pixel-hardware-firmware-online.sh:249: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 240 --user-agent Pixel-Hardware-Firmware-Research/1.0 'https://api.github.com/repos/derekross/linux-omamobile/git/trees/omamobile?recursive=1' -o /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__linux-omamobile-recursive-tree.json
++ [2026-12-12T08:09:55Z] collect-pixel-hardware-firmware-online.sh:254: echo TREE_STATUS=SUCCESS
+TREE_STATUS=SUCCESS
++ [2026-12-12T08:09:55Z] collect-pixel-hardware-firmware-online.sh:255: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__linux-omamobile-repository.json /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__linux-omamobile-recursive-tree.json
+dd6129c2da4531d3c1eec5500a9f5a98e5a82d94fc22cf7164176840e95d2248  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__linux-omamobile-repository.json
+f096275dcac873ae12cd68cdade1220e961f7c4190c4cc3c3563eb3158d28653  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__linux-omamobile-recursive-tree.json
++ [2026-12-12T08:09:55Z] collect-pixel-hardware-firmware-online.sh:203: IFS=$'\t'
++ [2026-12-12T08:09:55Z] collect-pixel-hardware-firmware-online.sh:203: read -r impl repo tag
++ [2026-12-12T08:09:55Z] collect-pixel-hardware-firmware-online.sh:204: [[ IMPL:POSTMARKETOS == implementation_id ]]
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:206: safe=postmarketOS__pmaports
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:207: meta=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/postmarketOS__pmaports-repository.json
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:208: tree=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/postmarketOS__pmaports-recursive-tree.json
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:210: echo
+
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:211: echo 'REPOSITORY: postmarketOS/pmaports'
+REPOSITORY: postmarketOS/pmaports
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:212: echo 'IMPLEMENTATION_TAG: IMPL:POSTMARKETOS'
+IMPLEMENTATION_TAG: IMPL:POSTMARKETOS
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:214: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --user-agent Pixel-Hardware-Firmware-Research/1.0 https://api.github.com/repos/postmarketOS/pmaports -o /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/postmarketOS__pmaports-repository.json
+curl: (22) The requested URL returned error: 404
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:219: echo REPOSITORY_METADATA=FAILED
+REPOSITORY_METADATA=FAILED
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:220: WARNINGS=2
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:221: continue
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:203: IFS=$'\t'
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:203: read -r impl repo tag
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:204: [[ IMPL:UPSTREAM_LINUX == implementation_id ]]
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:206: safe=torvalds__linux
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:207: meta=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/torvalds__linux-repository.json
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:208: tree=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/torvalds__linux-recursive-tree.json
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:210: echo
+
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:211: echo 'REPOSITORY: torvalds/linux'
+REPOSITORY: torvalds/linux
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:212: echo 'IMPLEMENTATION_TAG: IMPL:UPSTREAM_LINUX'
+IMPLEMENTATION_TAG: IMPL:UPSTREAM_LINUX
++ [2026-12-12T08:09:56Z] collect-pixel-hardware-firmware-online.sh:214: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --user-agent Pixel-Hardware-Firmware-Research/1.0 https://api.github.com/repos/torvalds/linux -o /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/torvalds__linux-repository.json
+++ [2026-12-12T08:09:57Z] collect-pixel-hardware-firmware-online.sh:232: python3 - /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/torvalds__linux-repository.json
++ [2026-12-12T08:09:57Z] collect-pixel-hardware-firmware-online.sh:232: branch=master
++ [2026-12-12T08:09:57Z] collect-pixel-hardware-firmware-online.sh:234: [[ -z master ]]
++ [2026-12-12T08:09:57Z] collect-pixel-hardware-firmware-online.sh:240: echo DEFAULT_BRANCH=master
+DEFAULT_BRANCH=master
+++ [2026-12-12T08:09:57Z] collect-pixel-hardware-firmware-online.sh:247: python3 - master
++ [2026-12-12T08:09:57Z] collect-pixel-hardware-firmware-online.sh:247: encoded_branch=master
++ [2026-12-12T08:09:57Z] collect-pixel-hardware-firmware-online.sh:249: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 240 --user-agent Pixel-Hardware-Firmware-Research/1.0 'https://api.github.com/repos/torvalds/linux/git/trees/master?recursive=1' -o /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/torvalds__linux-recursive-tree.json
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:254: echo TREE_STATUS=SUCCESS
+TREE_STATUS=SUCCESS
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:255: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/torvalds__linux-repository.json /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/torvalds__linux-recursive-tree.json
+1f3cf1405687c7534bcea8920a7a666f6289ea482c1ab687d713826af7a4f252  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/torvalds__linux-repository.json
+9dcb0404d41a8c23852dfdbf0d32695bf810b4244f571ffa7ba2b320d6ba5bc4  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/torvalds__linux-recursive-tree.json
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:203: IFS=$'\t'
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:203: read -r impl repo tag
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:204: [[ IMPL:UBOOT == implementation_id ]]
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:206: safe=u-boot__u-boot
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:207: meta=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/u-boot__u-boot-repository.json
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:208: tree=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/u-boot__u-boot-recursive-tree.json
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:210: echo
+
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:211: echo 'REPOSITORY: u-boot/u-boot'
+REPOSITORY: u-boot/u-boot
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:212: echo 'IMPLEMENTATION_TAG: IMPL:UBOOT'
+IMPLEMENTATION_TAG: IMPL:UBOOT
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:214: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 120 --user-agent Pixel-Hardware-Firmware-Research/1.0 https://api.github.com/repos/u-boot/u-boot -o /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/u-boot__u-boot-repository.json
+++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:232: python3 - /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/u-boot__u-boot-repository.json
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:232: branch=main
++ [2026-12-12T08:10:03Z] collect-pixel-hardware-firmware-online.sh:234: [[ -z main ]]
++ [2026-12-12T08:10:04Z] collect-pixel-hardware-firmware-online.sh:240: echo DEFAULT_BRANCH=main
+DEFAULT_BRANCH=main
+++ [2026-12-12T08:10:04Z] collect-pixel-hardware-firmware-online.sh:247: python3 - main
++ [2026-12-12T08:10:04Z] collect-pixel-hardware-firmware-online.sh:247: encoded_branch=main
++ [2026-12-12T08:10:04Z] collect-pixel-hardware-firmware-online.sh:249: curl --fail --location --silent --show-error --connect-timeout 20 --max-time 240 --user-agent Pixel-Hardware-Firmware-Research/1.0 'https://api.github.com/repos/u-boot/u-boot/git/trees/main?recursive=1' -o /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/u-boot__u-boot-recursive-tree.json
++ [2026-12-12T08:10:10Z] collect-pixel-hardware-firmware-online.sh:254: echo TREE_STATUS=SUCCESS
+TREE_STATUS=SUCCESS
++ [2026-12-12T08:10:10Z] collect-pixel-hardware-firmware-online.sh:255: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/u-boot__u-boot-repository.json /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/u-boot__u-boot-recursive-tree.json
+2c7a6b3c6d538116e98187d819eeb510de1738d065a41750d8757d2107589977  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/u-boot__u-boot-repository.json
+753e4a632381d12c51b3b3a2e0e327463456d19557b0af76ba1e71820e461919  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/u-boot__u-boot-recursive-tree.json
++ [2026-12-12T08:10:10Z] collect-pixel-hardware-firmware-online.sh:203: IFS=$'\t'
++ [2026-12-12T08:10:10Z] collect-pixel-hardware-firmware-online.sh:203: read -r impl repo tag
++ [2026-12-12T08:10:10Z] collect-pixel-hardware-firmware-online.sh:262: echo
+
++ [2026-12-12T08:10:10Z] collect-pixel-hardware-firmware-online.sh:263: echo '===== DEVICE INVENTORY ====='
+===== DEVICE INVENTORY =====
++ [2026-12-12T08:10:10Z] collect-pixel-hardware-firmware-online.sh:265: cat
++ [2026-12-12T08:10:10Z] collect-pixel-hardware-firmware-online.sh:284: echo
+
++ [2026-12-12T08:10:10Z] collect-pixel-hardware-firmware-online.sh:285: echo '===== BUILD DTS / IMPLEMENTATION CANDIDATE INDEX ====='
+===== BUILD DTS / IMPLEMENTATION CANDIDATE INDEX =====
++ [2026-12-12T08:10:10Z] collect-pixel-hardware-firmware-online.sh:287: python3 - /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z
+IMPLEMENTATION_REPOSITORIES: 5
+DTS_CANDIDATE_ROWS: 23997
+IMPLEMENTATION_PATH_ROWS: 38014
+NOTE: These are repository-tree candidates, not verified device mappings.
+NOTE: A path match is not proof of physical hardware presence.
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:411: echo
+
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:412: echo '===== SOURCE MANIFEST ====='
+===== SOURCE MANIFEST =====
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:415: cd /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:418: xargs -0 -r sha256sum
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:416: find sources repository-trees -type f -print0
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:417: sort -z
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:421: echo
+
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:422: echo '===== COLLECTION SUMMARY ====='
+===== COLLECTION SUMMARY =====
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:425: echo 'ONLINE HARDWARE / FIRMWARE RESEARCH'
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:461: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/collection-summary.txt
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:426: echo UTC=20261212T080928Z
+ONLINE HARDWARE / FIRMWARE RESEARCH
+UTC=20261212T080928Z
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:427: echo PLATFORM=termux
+PLATFORM=termux
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:428: echo OUTPUT=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z
+OUTPUT=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:429: echo
+
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:430: echo Scope:
+Scope:
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:431: echo '- Physical hardware'
+- Physical hardware
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:432: echo '- Device firmware and boot chain'
+- Device firmware and boot chain
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:433: echo '- Google production implementation'
+- Google production implementation
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:434: echo '- Omamobile / Omarchy implementation'
+- Omamobile / Omarchy implementation
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:435: echo '- Omamobile kernel implementation'
+- Omamobile kernel implementation
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:436: echo '- postmarketOS implementation'
+- postmarketOS implementation
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:437: echo '- Upstream Linux implementation'
+- Upstream Linux implementation
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:438: echo '- U-Boot implementation'
+- U-Boot implementation
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:439: echo '- DTS, DTSI, DTSO, DTB and DTBO candidates'
+- DTS, DTSI, DTSO, DTB and DTBO candidates
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:440: echo
+
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:441: echo 'Device inventory:'
+Device inventory:
++ [2026-12-12T08:10:18Z] collect-pixel-hardware-firmware-online.sh:442: wc -l
+16
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:443: echo
+
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:444: echo 'Implementation inventory:'
+Implementation inventory:
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:445: cat /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repositories.tsv
+implementation_id	repository	tag
+IMPL:OMAMOBILE	derekross/omamobile	community-omarchy-mobile
+IMPL:OMAMOBILE_KERNEL	derekross/linux-omamobile	community-kernel
+IMPL:POSTMARKETOS	postmarketOS/pmaports	postmarketos-device-ports
+IMPL:UPSTREAM_LINUX	torvalds/linux	upstream-kernel
+IMPL:UBOOT	u-boot/u-boot	bootloader
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:446: echo
+
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:447: echo 'DTS candidate count:'
+DTS candidate count:
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:448: [[ -f /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/dts-candidates.tsv ]]
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:449: tail -n +2 /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/dts-candidates.tsv
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:449: wc -l
+23997
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:451: echo
+
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:452: echo Warnings=2
+Warnings=2
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:453: echo Failures=0
+Failures=0
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:454: echo
+
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:455: echo Important:
+Important:
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:456: echo 'A candidate DTS path is not yet a confirmed device mapping.'
+A candidate DTS path is not yet a confirmed device mapping.
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:457: echo 'A repository tree is not proof of a built or booted DTB.'
+A repository tree is not proof of a built or booted DTB.
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:458: echo 'A DTB is not proof that all described peripherals are populated.'
+A DTB is not proof that all described peripherals are populated.
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:459: echo 'A shared DTSI does not prove identical board hardware.'
+A shared DTSI does not prove identical board hardware.
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:460: echo 'No proprietary firmware binaries were downloaded.'
+No proprietary firmware binaries were downloaded.
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:463: echo
+
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:464: echo '===== OUTPUT HASHES ====='
+===== OUTPUT HASHES =====
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:465: find /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z -type f '!' -name '*.sha256' -print0
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:466: sort -z
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:467: xargs -0 -r sha256sum
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:468: tee /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/final-output-manifest.sha256
+47556a6d993ff538360b4f766e9e8aa3ea0d42ad99b009d0d7309ef41009bacf  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/collection-20261212T080928Z.txt
+2068d62f6d234765ee161b29e4c9b400716b9fe41c48d6b6ab2895034cd47ab5  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/devices.tsv
+60cd0e1e296037b36f2284e895da76c5c336a714893ac4b35304d085f3fdb967  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/collection-summary.txt
+0dd08263599f933ba91bd87065bb883d3189002d7ac8c5323e7b03c5bcc8345a  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/dts-candidates.tsv
+e2529b41968151bc604943cf1be9c5090b3eb8898a99a63e3cdcb0d120eea8d0  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/implementation-path-candidates.tsv
+6752886572ef4f1cb643195d5883bf4bbb69ac4cca83cffeb4c68573354e2a13  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/implementation-repositories.tsv
+022940a7a3f58e7e04e51c6a17b15f3aeb398c3ba79a7ca78e8189d102ebbab9  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/source-sha256-manifest.txt
+e6509400c3537c772a853c69fb0216dfa11d493640a7cc38098ae7de30af0c40  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repositories.tsv
+f096275dcac873ae12cd68cdade1220e961f7c4190c4cc3c3563eb3158d28653  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__linux-omamobile-recursive-tree.json
+dd6129c2da4531d3c1eec5500a9f5a98e5a82d94fc22cf7164176840e95d2248  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__linux-omamobile-repository.json
+737d4e35bce41e4d9a75f772c44d6336263b92c0cbc23b1f1292df9257798c41  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__omamobile-recursive-tree.json
+57bc804b26d948400ea4df3a6b5c3d4b0a0c608f24350f10ae7a6354b853d914  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/derekross__omamobile-repository.json
+9dcb0404d41a8c23852dfdbf0d32695bf810b4244f571ffa7ba2b320d6ba5bc4  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/torvalds__linux-recursive-tree.json
+1f3cf1405687c7534bcea8920a7a666f6289ea482c1ab687d713826af7a4f252  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/torvalds__linux-repository.json
+753e4a632381d12c51b3b3a2e0e327463456d19557b0af76ba1e71820e461919  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/u-boot__u-boot-recursive-tree.json
+2c7a6b3c6d538116e98187d819eeb510de1738d065a41750d8757d2107589977  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/repository-trees/u-boot__u-boot-repository.json
+c68a79d4d75fa6546f716dfa3d81ca214fe18332923247f7e61166bcdebff972  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-device-google-shusky-tree.json.headers
+ede64f00d250c11248fd9ffaabc2dbf5870b034c5fd5260836c89a0a9cd52ac8  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-pixel-kernel-build-documentation.html
+7eca3b16cfc4e4e24b3a2de52d2827931eb1afdae959ff824ca3d9766510b2f8  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/aosp-pixel-kernel-build-documentation.html.headers
+49d6ceab23c667af0f266c420cd6c82ab392e3741f183deced66ef5a6da555eb  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-driver-binaries.html
+50d4d4aa443ac0858f75c7bd33b50e27aa37ef8bdc23c55f1889ea2722bd6929  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-driver-binaries.html.headers
+07f1b953675d42d96998abec4cff5db1f8663c9246eb2c5af8d11c9260f2aa2b  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-factory-images.html
+f43e8f693c485ee4bbd23395530d46a7e101748efab377c3401980763acd1fa4  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-factory-images.html.headers
+a5abc24fecad5df720991bfc05d6a655b715ec043c30183c13c976bec29a3b2c  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-full-ota-images.html
+8d7d06e52365df586bb6998d07e585d6839b755cc4f93cd4d2f505ae5bb3a721  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-full-ota-images.html.headers
+cf58bc140e0ead11573ee303a54bdf6fe7424f08200c25bba7107540954562df  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-hardware-specifications.html
+c2281ab9e4265fc3979381e90a4337dc74dee0585914f696cf8fca35d9ac52c9  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-pixel-hardware-specifications.html.headers
+24fb622e605dd342af740c735243ce94378ab86fed03f40bb45429a89e9d0945  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-shusky-kernel-tree.json
+e6474690f17f48645e1c179cf5859efe7d4ab9054a1fe3c425f834c091dd9668  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-shusky-kernel-tree.json.headers
+81c7a404f3e195cf97a6b23b6812c7466f81f665031d87dd85b254e78b24f45a  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-zuma-kernel-tree.json
+e6f6f64ff99ab4579a6689def7c64495f665e1dda555b148381b9d6fc6b301de  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/google-zuma-kernel-tree.json.headers
+e53d9cac017c46adc96924ecd43c10cdf237bc1dbbc059ca51768af02668e3df  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-bindings.html
+16f389d0cafcc24137961580a091a95a8da79b7506f7dea3bb413821782e585e  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-bindings.html.headers
+bb3159b74064aa59dc6e2286ba11daeaed6247161b7590dac9737b650696bce8  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-usage.html
+258d81444e9e5e66c762f383854be2d9e4a17dcdf4caed90f43b9ad68ad96ccd  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/linux-device-tree-usage.html.headers
+a3a536a4ec7bdec406f86e05a81930cd37becff34c2b5f8dc4a4bd9aeec607da  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-device-matrix.html
+9dea7bc3d80ea87436e9c7a9d5f7b12adf032da10fccbfff668f7051640974c8  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-device-matrix.html.headers
+08c43ccc650a6e9254d4bf6358ccdb3d9ea6610b042c94d55c7c13304dc4b156  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-husky-notes.html
+80111f04a724658dea38ff088eb20356be35cb5a5c76da2f601dd2c2242b82f6  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-husky-notes.html.headers
+5bd79f59f4c3a70f4e519b1de215153f88a4b079f08fe3f003f9286af0f7cdd6  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-project.html
+ff2ec7b81e790815e6832ac97cfa6ef69d923f58e15fdcb2d5addb2fcc052f5c  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-project.html.headers
+04dcd2bcc0670e6811d1e209ca24e092639d2d1a99583e92b6ca1a06b99b0188  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-release-architecture.html
+ed10a73de16fd21ecd76da8df6dbe6ecfb0f6c4de30736589cfddca3145225be  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-release-architecture.html.headers
+979a825bef44919ae57c143ae56295722aaca9aa3b53aeb0996175f57b0f52e1  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-roadmap.html
+f0f4940a8cee068e1597a4bcda599f5f6a7c869b8137d2727d8fa90be76e018e  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/sources/omamobile-roadmap.html.headers
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:470: echo
+
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:471: echo ============================================================
+============================================================
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:472: echo 'ONLINE COLLECTION COMPLETE'
+ONLINE COLLECTION COMPLETE
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:473: echo ============================================================
+============================================================
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:474: echo 'Output: /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z'
+Output: /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:475: echo 'Log:    /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/collection-20261212T080928Z.txt'
+Log:    /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/collection-20261212T080928Z.txt
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:476: echo 'Warnings: 2'
+Warnings: 2
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:477: echo
+
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:478: echo 'No project repository was modified.'
+No project repository was modified.
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:479: echo 'No device was accessed or changed.'
+No device was accessed or changed.
++ [2026-12-12T08:10:19Z] collect-pixel-hardware-firmware-online.sh:480: echo 'No firmware binaries were downloaded.'
+No firmware binaries were downloaded.

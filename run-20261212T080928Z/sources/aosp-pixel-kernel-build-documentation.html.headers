@@ -1,0 +1,17 @@
+HTTP/2 200 
+last-modified: Tue, 01 Dec 2026 22:57:06 GMT
+vary: Accept, Cookie
+content-type: text/html; charset=utf-8
+content-security-policy: base-uri 'self'; object-src 'none'; script-src 'strict-dynamic' 'unsafe-inline' https: http: 'nonce-QuZrEGJUiqCVLjCK61XjxwdElYvcBs' 'unsafe-eval'; frame-ancestors 'self' https://developers.google.com/_d/analytics-iframe; report-uri https://csp.withgoogle.com/csp/devsite/v2
+strict-transport-security: max-age=63072000; includeSubdomains; preload
+x-xss-protection: 0
+x-content-type-options: nosniff
+cache-control: no-cache, must-revalidate
+expires: 0
+pragma: no-cache
+x-cloud-trace-context: 082d1a3a277d7f8f9c0b39f2c924aff0
+date: Sat, 12 Dec 2026 08:09:34 GMT
+server: Google Frontend
+content-length: 181286
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+

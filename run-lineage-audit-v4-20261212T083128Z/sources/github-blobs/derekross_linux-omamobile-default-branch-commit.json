@@ -1,0 +1,101 @@
+{
+  "sha": "228a3870510e1213a6d0335da8438a49ca09bef1",
+  "node_id": "C_kwDOVFZe-NoAKDIyOGEzODcwNTEwZTEyMTNhNmQwMzM1ZGE4NDM4YTQ5Y2EwOWJlZjE",
+  "commit": {
+    "author": {
+      "name": "Simon Schubert",
+      "email": "simon@librem.one",
+      "date": "2026-11-25T20:50:22Z"
+    },
+    "committer": {
+      "name": "Derek Ross",
+      "email": "derekross@gmail.com",
+      "date": "2026-12-12T03:49:22Z"
+    },
+    "message": "arm64: dts: qcom: sdm670-google-common: Enable modem and Wi-Fi\n\nEnable the modem remoteproc with Google's MBA and modem firmware for\nthis board, and the WCN3990 Wi-Fi on the PMU's outputs and PM660 L5\n(CX/MX, 0.8 V), the supplies the stock device tree's qcom,icnss node\nnames. The board data variant is google_sargo; the firmware needs\nqcom,snoc-host-cap-8bit-quirk, as on other SDM845-era phones.\n\nThe modem also needs two things the SoC defaults don't give it:\n\n- its rmtfs buffer at 0xfc201000, with a guard page on each side: with\n  the SDM845-style region at 0x88f00000 its RF task crashed right after\n  reading the EFS through it;\n- the SoC description in SMEM item 134 (google,modemsmem), which the\n  modem firmware reads before its RF task starts.\n\nBoth follow sdm670-google-common.dtsi in the sdm670-mainline tree.\n\nSigned-off-by: Simon Schubert <simon@librem.one>",
+    "tree": {
+      "sha": "d274865775aa4a99a7b753719eeb52be81644b22",
+      "url": "https://api.github.com/repos/derekross/linux-omamobile/git/trees/d274865775aa4a99a7b753719eeb52be81644b22"
+    },
+    "url": "https://api.github.com/repos/derekross/linux-omamobile/git/commits/228a3870510e1213a6d0335da8438a49ca09bef1",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/derekross/linux-omamobile/commits/228a3870510e1213a6d0335da8438a49ca09bef1",
+  "html_url": "https://github.com/derekross/linux-omamobile/commit/228a3870510e1213a6d0335da8438a49ca09bef1",
+  "comments_url": "https://api.github.com/repos/derekross/linux-omamobile/commits/228a3870510e1213a6d0335da8438a49ca09bef1/comments",
+  "author": {
+    "login": "SimonSchubert",
+    "id": 1833337,
+    "node_id": "MDQ6VXNlcjE4MzMzMzc=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1833337?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/SimonSchubert",
+    "html_url": "https://github.com/SimonSchubert",
+    "followers_url": "https://api.github.com/users/SimonSchubert/followers",
+    "following_url": "https://api.github.com/users/SimonSchubert/following{/other_user}",
+    "gists_url": "https://api.github.com/users/SimonSchubert/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/SimonSchubert/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/SimonSchubert/subscriptions",
+    "organizations_url": "https://api.github.com/users/SimonSchubert/orgs",
+    "repos_url": "https://api.github.com/users/SimonSchubert/repos",
+    "events_url": "https://api.github.com/users/SimonSchubert/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/SimonSchubert/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "derekross",
+    "id": 755144,
+    "node_id": "MDQ6VXNlcjc1NTE0NA==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/755144?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/derekross",
+    "html_url": "https://github.com/derekross",
+    "followers_url": "https://api.github.com/users/derekross/followers",
+    "following_url": "https://api.github.com/users/derekross/following{/other_user}",
+    "gists_url": "https://api.github.com/users/derekross/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/derekross/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/derekross/subscriptions",
+    "organizations_url": "https://api.github.com/users/derekross/orgs",
+    "repos_url": "https://api.github.com/users/derekross/repos",
+    "events_url": "https://api.github.com/users/derekross/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/derekross/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "aae7688625c611609efce3627c9748e8a60e4707",
+      "url": "https://api.github.com/repos/derekross/linux-omamobile/commits/aae7688625c611609efce3627c9748e8a60e4707",
+      "html_url": "https://github.com/derekross/linux-omamobile/commit/aae7688625c611609efce3627c9748e8a60e4707"
+    }
+  ],
+  "stats": {
+    "total": 51,
+    "additions": 51,
+    "deletions": 0
+  },
+  "files": [
+    {
+      "sha": "c4c2690c4f83ccfa298040b5d0535b33b4cf5c4c",
+      "filename": "arch/arm64/boot/dts/qcom/sdm670-google-common.dtsi",
+      "status": "modified",
+      "additions": 51,
+      "deletions": 0,
+      "changes": 51,
+      "blob_url": "https://github.com/derekross/linux-omamobile/blob/228a3870510e1213a6d0335da8438a49ca09bef1/arch%2Farm64%2Fboot%2Fdts%2Fqcom%2Fsdm670-google-common.dtsi",
+      "raw_url": "https://github.com/derekross/linux-omamobile/raw/228a3870510e1213a6d0335da8438a49ca09bef1/arch%2Farm64%2Fboot%2Fdts%2Fqcom%2Fsdm670-google-common.dtsi",
+      "contents_url": "https://api.github.com/repos/derekross/linux-omamobile/contents/arch%2Farm64%2Fboot%2Fdts%2Fqcom%2Fsdm670-google-common.dtsi?ref=228a3870510e1213a6d0335da8438a49ca09bef1",
+      "patch": "@@ -24,6 +24,7 @@\n /delete-node/ &ipa_fw_mem;\n /delete-node/ &ipa_gsi_mem;\n /delete-node/ &gpu_mem;\n+/delete-node/ &rmtfs_mem;\n \n / {\n \taliases {\n@@ -72,6 +73,32 @@\n \t\t#address-cells = <2>;\n \t\t#size-cells = <2>;\n \n+\t\t/*\n+\t\t * The modem expects its rmtfs buffer here: stock allocates it\n+\t\t * dynamically, but at this address every boot. Guard pages on\n+\t\t * both sides keep other allocations away from it (\"XPU\n+\t\t * limitations\"). From sdm670-google-common.dtsi in the\n+\t\t * sdm670-mainline tree.\n+\t\t */\n+\t\trmtfs_lower_guard: rmtfs-lower-guard@fc200000 {\n+\t\t\treg = <0 0xfc200000 0 0x1000>;\n+\t\t\tno-map;\n+\t\t};\n+\n+\t\trmtfs_mem: rmtfs-mem@fc201000 {\n+\t\t\tcompatible = \"qcom,rmtfs-mem\";\n+\t\t\treg = <0 0xfc201000 0 0x200000>;\n+\t\t\tno-map;\n+\n+\t\t\tqcom,client-id = <1>;\n+\t\t\tqcom,vmid = <QCOM_SCM_VMID_MSS_MSA>;\n+\t\t};\n+\n+\t\trmtfs_upper_guard: rmtfs-upper-guard@fc401000 {\n+\t\t\treg = <0 0xfc401000 0 0x1000>;\n+\t\t\tno-map;\n+\t\t};\n+\n \t\tmpss_region: mpss@8b000000 {\n \t\t\treg = <0 0x8b000000 0 0x9800000>;\n \t\t\tno-map;\n@@ -197,6 +224,11 @@\n \t\tpinctrl-names = \"default\";\n \t};\n \n+\tmodemsmem {\n+\t\tcompatible = \"google,modemsmem\";\n+\t\tqcom,smem = <134>;\n+\t};\n+\n \twcn3990-pmu {\n \t\tcompatible = \"qcom,wcn3990-pmu\";\n \n@@ -601,6 +633,13 @@\n \tstatus = \"okay\";\n };\n \n+&mss_pil {\n+\tfirmware-name = \"qcom/sdm670/sargo/mba.mbn\",\n+\t\t\t\"qcom/sdm670/sargo/modem.mbn\";\n+\n+\tstatus = \"okay\";\n+};\n+\n &pm660_charger {\n \tmonitored-battery = <&battery>;\n \tstatus = \"okay\";\n@@ -779,3 +818,15 @@\n \tphy-names = \"usb2-phy\";\n \tmaximum-speed = \"high-speed\";\n };\n+\n+&wifi {\n+\tvdd-0.8-cx-mx-supply = <&vreg_l5a_0p848>;\n+\tvdd-1.8-xo-supply = <&vreg_pmu_xo>;\n+\tvdd-1.3-rfa-supply = <&vreg_pmu_rf>;\n+\tvdd-3.3-ch0-supply = <&vreg_pmu_ch0>;\n+\n+\tqcom,calibration-variant = \"google_sargo\";\n+\tqcom,snoc-host-cap-8bit-quirk;\n+\n+\tstatus = \"okay\";\n+};"
+    }
+  ]
+}

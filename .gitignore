@@ -1,0 +1,39 @@
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
+*secrets*
+
+# Private/local databases
+*.sqlite
+*.sqlite3
+*.db
+*.wal
+*.shm
+
+# Runtime artifacts
+__pycache__/
+*.pyc
+.cache/
+node_modules/
+tmp/
+temp/
+
+# Publication preflight output
+publication-preflight-*/
+publication-inventory-*/
+
+# Proprietary firmware and binary payloads
+*.img
+*.elf
+*.so
+*.apk
+
+# Build outputs
+out/
+build/
+dist/

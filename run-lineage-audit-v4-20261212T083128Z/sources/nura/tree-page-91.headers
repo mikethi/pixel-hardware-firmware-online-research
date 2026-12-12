@@ -1,0 +1,36 @@
+HTTP/2 308 
+alt-svc: h3=":443"; ma=2592000
+location: https://gitlab.nura.eco/api/v4/projects/226/repository/tree?recursive=true&per_page=100&page=91&ref=e29cf33e0cd035da201c836a8426b9b8369f075b
+server: Caddy
+content-length: 0
+date: Sat, 12 Dec 2026 08:35:16 GMT
+
+HTTP/2 200 
+alt-svc: h3=":443"; ma=2592000
+cache-control: max-age=0, private, must-revalidate
+content-type: application/json
+date: Sat, 12 Dec 2026 08:35:17 GMT
+etag: W/"1609b2f28b3074ae6869f28cc2f30e05"
+link: <https://gitlab.nura.eco/api/v4/projects/226/repository/tree?id=226&page=90&pagination=legacy&per_page=100&recursive=true&ref=e29cf33e0cd035da201c836a8426b9b8369f075b&with_last_commit=false>; rel="prev", <https://gitlab.nura.eco/api/v4/projects/226/repository/tree?id=226&page=92&pagination=legacy&per_page=100&recursive=true&ref=e29cf33e0cd035da201c836a8426b9b8369f075b&with_last_commit=false>; rel="next", <https://gitlab.nura.eco/api/v4/projects/226/repository/tree?id=226&page=1&pagination=legacy&per_page=100&recursive=true&ref=e29cf33e0cd035da201c836a8426b9b8369f075b&with_last_commit=false>; rel="first"
+nel: {"max_age": 0}
+ratelimit-limit: 60
+ratelimit-name: throttle_unauthenticated_api
+ratelimit-observed: 98
+ratelimit-remaining: 502
+ratelimit-reset: 1797064800
+referrer-policy: strict-origin-when-cross-origin
+server: nginx
+strict-transport-security: max-age=63072000
+vary: Accept-Encoding
+vary: Origin
+via: 1.1 Caddy
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-gitlab-meta: {"correlation_id":"01M9MP8SAVMWWZ042NWHSP9ZVF","version":"1"}
+x-next-page: 92
+x-page: 91
+x-per-page: 100
+x-prev-page: 90
+x-request-id: 01M9MP8SAVMWWZ042NWHSP9ZVF
+x-runtime: 0.342023
+

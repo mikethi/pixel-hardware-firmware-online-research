@@ -1,0 +1,39 @@
+ONLINE HARDWARE / FIRMWARE RESEARCH
+UTC=20261212T080928Z
+PLATFORM=termux
+OUTPUT=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z
+
+Scope:
+- Physical hardware
+- Device firmware and boot chain
+- Google production implementation
+- Omamobile / Omarchy implementation
+- Omamobile kernel implementation
+- postmarketOS implementation
+- Upstream Linux implementation
+- U-Boot implementation
+- DTS, DTSI, DTSO, DTB and DTBO candidates
+
+Device inventory:
+16
+
+Implementation inventory:
+implementation_id	repository	tag
+IMPL:OMAMOBILE	derekross/omamobile	community-omarchy-mobile
+IMPL:OMAMOBILE_KERNEL	derekross/linux-omamobile	community-kernel
+IMPL:POSTMARKETOS	postmarketOS/pmaports	postmarketos-device-ports
+IMPL:UPSTREAM_LINUX	torvalds/linux	upstream-kernel
+IMPL:UBOOT	u-boot/u-boot	bootloader
+
+DTS candidate count:
+23997
+
+Warnings=2
+Failures=0
+
+Important:
+A candidate DTS path is not yet a confirmed device mapping.
+A repository tree is not proof of a built or booted DTB.
+A DTB is not proof that all described peripherals are populated.
+A shared DTSI does not prove identical board hardware.
+No proprietary firmware binaries were downloaded.

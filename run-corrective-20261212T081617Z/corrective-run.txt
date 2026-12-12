@@ -1,0 +1,28 @@
++ [2026-12-12T08:16:17Z] rollback-and-reconcile-hardware-research.sh:16: echo 'ONLINE HARDWARE / FIRMWARE CORRECTIVE RECONCILIATION'
+ONLINE HARDWARE / FIRMWARE CORRECTIVE RECONCILIATION
++ [2026-12-12T08:16:17Z] rollback-and-reconcile-hardware-research.sh:17: echo UTC=20261212T081617Z
+UTC=20261212T081617Z
++ [2026-12-12T08:16:17Z] rollback-and-reconcile-hardware-research.sh:18: echo OLD_RUN=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z
+OLD_RUN=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z
++ [2026-12-12T08:16:17Z] rollback-and-reconcile-hardware-research.sh:19: echo NEW_RUN=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-corrective-20261212T081617Z
+NEW_RUN=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-corrective-20261212T081617Z
++ [2026-12-12T08:16:17Z] rollback-and-reconcile-hardware-research.sh:20: echo MODE=READ_ONLY_SOURCE_RETRIEVAL_AND_DERIVED_CLASSIFICATION
+MODE=READ_ONLY_SOURCE_RETRIEVAL_AND_DERIVED_CLASSIFICATION
++ [2026-12-12T08:16:17Z] rollback-and-reconcile-hardware-research.sh:21: echo ROLLBACK=NON_DESTRUCTIVE
+ROLLBACK=NON_DESTRUCTIVE
++ [2026-12-12T08:16:17Z] rollback-and-reconcile-hardware-research.sh:22: echo 'No source repositories, devices, or prior reports will be modified.'
+No source repositories, devices, or prior reports will be modified.
++ [2026-12-12T08:16:17Z] rollback-and-reconcile-hardware-research.sh:26: command -v curl
++ [2026-12-12T08:16:17Z] rollback-and-reconcile-hardware-research.sh:27: command -v python3
++ [2026-12-12T08:16:17Z] rollback-and-reconcile-hardware-research.sh:28: [[ -d /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z ]]
++ [2026-12-12T08:16:17Z] rollback-and-reconcile-hardware-research.sh:29: [[ -s /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/dts-candidates.tsv ]]
++ [2026-12-12T08:16:18Z] rollback-and-reconcile-hardware-research.sh:31: [[ /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z == /data/data/com\.termux/files/home/pixel\-hardware\-firmware\-online\-research/* ]]
++ [2026-12-12T08:16:18Z] rollback-and-reconcile-hardware-research.sh:34: CANDIDATES=/data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/dts-candidates.tsv
++ [2026-12-12T08:16:18Z] rollback-and-reconcile-hardware-research.sh:35: echo OLD_CANDIDATES_SHA256:
+OLD_CANDIDATES_SHA256:
++ [2026-12-12T08:16:18Z] rollback-and-reconcile-hardware-research.sh:36: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/dts-candidates.tsv
+0dd08263599f933ba91bd87065bb883d3189002d7ac8c5323e7b03c5bcc8345a  /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/dts-candidates.tsv
++ [2026-12-12T08:16:18Z] rollback-and-reconcile-hardware-research.sh:39: cp -p /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/dts-candidates.tsv /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-corrective-20261212T081617Z/reports/original-dts-candidates.tsv
++ [2026-12-12T08:16:18Z] rollback-and-reconcile-hardware-research.sh:40: sha256sum /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-corrective-20261212T081617Z/reports/original-dts-candidates.tsv
++ [2026-12-12T08:16:18Z] rollback-and-reconcile-hardware-research.sh:44: python3 - /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-20261212T080928Z/reports/dts-candidates.tsv /data/data/com.termux/files/home/pixel-hardware-firmware-online-research/run-corrective-20261212T081617Z/reports
+ERROR: cannot identify path column; no rows changed

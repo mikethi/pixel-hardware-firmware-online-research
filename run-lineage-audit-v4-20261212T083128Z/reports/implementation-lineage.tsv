@@ -1,0 +1,3 @@
+implementation_id	display_name	lineage_parent	relationship	project_repository	source_host	git_default_branch	branch_type	evidence_status
+IMPL:POSTMARKETOS	postmarketOS		LEGACY_PROJECT_IDENTITY	https://gitlab.com/postmarketOS/pmaports	gitlab.com		historical_identity	SUPPORTED
+IMPL:NURA_PMAPORTS	Nura (formerly postmarketOS)	IMPL:POSTMARKETOS	OFFICIAL_PROJECT_CONTINUATION	https://gitlab.nura.eco/nura/pmaports	gitlab.postmarketos.org		main	implementation_lineage_branch	SUPPORTED
