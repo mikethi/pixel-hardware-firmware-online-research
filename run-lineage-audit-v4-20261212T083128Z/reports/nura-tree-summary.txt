@@ -1,3 +1,0 @@
-tree_entries=10178
-device_keyword_matches=274
-filter=path keyword candidates only; not device association proof

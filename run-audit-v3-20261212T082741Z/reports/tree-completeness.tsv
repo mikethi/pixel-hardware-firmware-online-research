@@ -1,5 +1,0 @@
-file	parse_status	truncated	entry_count	commit_sha
-github-derekross-linux-omamobile-recursive-tree.json	PARSED	True	71592	228a3870510e1213a6d0335da8438a49ca09bef1
-github-derekross-omamobile-recursive-tree.json	PARSED	False	3319	e698a36418b209f28ed97301628d192c43e965fa
-github-torvalds-linux-recursive-tree.json	PARSED	True	71473	c7e6e95444f8ce006354c276220cbcf1948d086a
-github-u-boot-u-boot-recursive-tree.json	PARSED	False	42266	496cb67596cf83a0c75a9ccf138c6fb4069c730f

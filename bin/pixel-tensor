@@ -1,0 +1,553 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+umask 077
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+source "$ROOT/config/paths.conf"
+source "$ROOT/config/safety-policy.conf"
+source "$ROOT/config/repositories.conf"
+
+STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -p "$ROOT/logs" "$ROOT/reports" "$ROOT/backups"
+LOG="$ROOT/logs/session-$STAMP.txt"
+exec > >(tee -a "$LOG") 2>&1
+PS4='+ pixel-tensor:${LINENO}: '
+set -x
+
+pause() { read -r -p "Press Enter to continue..." _; }
+confirm() {
+    local expected="$1" answer
+    printf '\nType exactly: %s\n> ' "$expected"
+    read -r answer
+    [[ "$answer" == "$expected" ]]
+}
+need_file() {
+    [[ -f "$1" ]] || { echo "Required file missing: $1"; return 1; }
+}
+hash_path() {
+    if [[ -f "$1" ]]; then sha256sum "$1"
+    elif [[ -d "$1" ]]; then find "$1" -type f -print0 | sort -z | xargs -0 -r sha256sum
+    else echo "MISSING: $1"; fi
+}
+blocked_remote() {
+    local url="$1"
+    [[ "$url" == *derekross* ]] && {
+        echo "BLOCKED: remote owner derekross."
+        return 1
+    }
+}
+
+detect_platform() {
+    if [[ -n "${TERMUX_VERSION:-}" || "${PREFIX:-}" == *com.termux* ]]; then
+        echo termux
+    elif [[ -n "${WSL_INTEROP:-}" || -n "${WSL_DISTRO_NAME:-}" ]] ||
+         grep -qiE 'microsoft|wsl' /proc/version 2>/dev/null; then
+        echo wsl
+    else
+        echo unknown
+    fi
+}
+
+RUNTIME_PLATFORM="$(detect_platform)"
+echo "RUNTIME_PLATFORM=$RUNTIME_PLATFORM"
+
+url_to_slug() {
+    local url="$1" slug
+    case "$url" in
+        https://github.com/*)
+            slug="${url#https://github.com/}"
+            ;;
+        git@github.com:*)
+            slug="${url#git@github.com:}"
+            ;;
+        *)
+            echo "Unsupported GitHub remote URL: $url" >&2
+            return 1
+            ;;
+    esac
+    slug="${slug%.git}"
+    [[ "$slug" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || {
+        echo "Invalid GitHub owner/repository slug." >&2
+        return 1
+    }
+    printf '%s\n' "$slug"
+}
+
+remote_slug() {
+    local fetch push fetch_slug push_slug
+    fetch="$(git -C "$ROOT" remote get-url origin)" || return 1
+    push="$(git -C "$ROOT" remote get-url --push origin)" || return 1
+    fetch_slug="$(url_to_slug "$fetch")" || return 1
+    push_slug="$(url_to_slug "$push")" || return 1
+    [[ "$fetch_slug" == "$push_slug" ]] || {
+        echo "Fetch and push remotes identify different repositories." >&2
+        return 1
+    }
+    blocked_remote "$fetch" || return 1
+    blocked_remote "$push" || return 1
+    printf '%s\n' "$fetch_slug"
+}
+remote_preflight() {
+    local remote="$1" fetch push
+    fetch="$(git -C "$ROOT" remote get-url "$remote")"
+    push="$(git -C "$ROOT" remote get-url --push "$remote")"
+    echo "Account:"
+    gh auth status
+    echo "Fetch URL: $fetch"
+    echo "Push URL:  $push"
+    blocked_remote "$fetch" || return 1
+    blocked_remote "$push" || return 1
+    echo "Branch: $(git -C "$ROOT" branch --show-current)"
+    echo "Working tree:"
+    git -C "$ROOT" status --short --branch
+    echo "Destination: $push"
+}
+push_allowed() {
+    local slug="$1"
+    [[ "$slug" != *derekross* ]] || return 1
+    [[ -f "$AUTHORIZED_PUSH_SLUGS_FILE" ]] || return 1
+    grep -Fxq "$slug" "$AUTHORIZED_PUSH_SLUGS_FILE"
+}
+status_manager() {
+    need_file "$PRODUCTION_MANAGER" || return
+    python3 "$PRODUCTION_MANAGER" status --db "$PRODUCTION_DATABASE" \
+        --workspace "$PROJECTION_WORKSPACE"
+}
+plan_manager() {
+    need_file "$PRODUCTION_MANAGER" || return
+    local run
+    read -r -p "Exact source run directory: " run
+    [[ -d "$run" ]] || { echo "Run directory not found."; return 1; }
+    python3 "$PRODUCTION_MANAGER" plan --run "$run" \
+        --db "$PRODUCTION_DATABASE" --workspace "$PROJECTION_WORKSPACE"
+}
+mutate_manager() {
+    local action="$1" run
+    need_file "$PRODUCTION_MANAGER" || return
+    read -r -p "Exact source run directory: " run
+    [[ -d "$run" ]] || { echo "Run directory not found."; return 1; }
+    echo "ACTION=$action"
+    echo "RUN=$run"
+    echo "DATABASE=$PRODUCTION_DATABASE"
+    confirm "CONFIRM $action $run" || return 1
+    echo "Production mutation is intentionally disabled in this menu."
+    echo "Use a separately reviewed and authorized procedure."
+    return 2
+}
+index_menu() {
+    while true; do
+        echo
+        echo "EVIDENCE INDEXING"
+        echo "1. Inspect indexer and evidence paths"
+        echo "2. Hash indexer"
+        echo "3. Inspect existing run directories"
+        echo "4. Run indexer (disabled pending separate review)"
+        echo "0. Back"
+        read -r -p "> " c
+        case "$c" in
+            1) ls -ld "$INDEXER" "$INDEX_ROOT" "$FULL_INDEX_ROOT" 2>&1 || true ;;
+            2) hash_path "$INDEXER" ;;
+            3) find "$FULL_INDEX_ROOT" -mindepth 1 -maxdepth 1 -type d -print 2>/dev/null || true ;;
+            4) echo "Indexer execution is disabled in this umbrella menu." ;;
+            0) return ;;
+            *) echo "Invalid selection." ;;
+        esac
+        pause
+    done
+}
+provenance_menu() {
+    while true; do
+        echo
+        echo "PROVENANCE / RETRACTION"
+        echo "1. Production status"
+        echo "2. Plan exact run"
+        echo "3. Apply (disabled)"
+        echo "4. Restore (disabled)"
+        echo "5. Hash manager and database"
+        echo "6. Inspect candidate hash"
+        echo "0. Back"
+        read -r -p "> " c
+        case "$c" in
+            1) status_manager ;;
+            2) plan_manager ;;
+            3) mutate_manager apply || true ;;
+            4) mutate_manager restore || true ;;
+            5) hash_path "$PRODUCTION_MANAGER"; hash_path "$PRODUCTION_DATABASE" ;;
+            6) hash_path "$CANDIDATE_MANAGER" ;;
+            0) return ;;
+            *) echo "Invalid selection." ;;
+        esac
+        pause
+    done
+}
+validation_menu() {
+    while true; do
+        echo
+        echo "VALIDATION / INTEGRITY"
+        echo "1. List known validation reports"
+        echo "2. Hash all registered subsystem paths"
+        echo "3. Compile production manager"
+        echo "4. Compile candidate manager"
+        echo "5. Production CLI help"
+        echo "6. Candidate CLI help"
+        echo "0. Back"
+        read -r -p "> " c
+        case "$c" in
+            1) find "$HOME" -maxdepth 2 -type f \( -iname '*retraction*test*.txt' -o -iname '*rollback*.txt' -o -iname '*candidate*v2*.txt' \) -print 2>/dev/null || true ;;
+            2)
+                hash_path "$INDEXER"
+                hash_path "$PRODUCTION_MANAGER"
+                hash_path "$CANDIDATE_MANAGER"
+                hash_path "$PRODUCTION_DATABASE"
+                hash_path "$INDEX_ROOT/full-index"
+                ;;
+            3) python3 -c 'import pathlib,sys; compile(pathlib.Path(sys.argv[1]).read_bytes(),sys.argv[1],"exec"); print("COMPILE=PASS")' "$PRODUCTION_MANAGER" ;;
+            4) python3 -c 'import pathlib,sys; compile(pathlib.Path(sys.argv[1]).read_bytes(),sys.argv[1],"exec"); print("COMPILE=PASS")' "$CANDIDATE_MANAGER" ;;
+            5) python3 "$PRODUCTION_MANAGER" --help ;;
+            6) python3 "$CANDIDATE_MANAGER" --help ;;
+            0) return ;;
+            *) echo "Invalid selection." ;;
+        esac
+        pause
+    done
+}
+local_git_menu() {
+    while true; do
+        echo
+        echo "LOCAL GIT"
+        echo "1. Status"
+        echo "2. Branch list"
+        echo "3. Create branch"
+        echo "4. Commit staged changes"
+        echo "5. Diff"
+        echo "6. Merge local branch into current branch"
+        echo "7. Create annotated tag"
+        echo "8. Initialize repository if missing"
+        echo "0. Back"
+        read -r -p "> " c
+        case "$c" in
+            1) git -C "$ROOT" status --short --branch ;;
+            2) git -C "$ROOT" branch -avv ;;
+            3)
+                read -r -p "New branch name: " branch
+                [[ "$branch" != main && "$branch" != master ]] || { echo "Protected branch."; continue; }
+                git -C "$ROOT" switch -c "$branch"
+                ;;
+            4)
+                git -C "$ROOT" status --short
+                confirm "COMMIT STAGED CHANGES" || continue
+                read -r -p "Commit message: " msg
+                git -C "$ROOT" commit -m "$msg"
+                ;;
+            5) git -C "$ROOT" diff; git -C "$ROOT" diff --cached ;;
+            6)
+                current="$(git -C "$ROOT" branch --show-current)"
+                [[ "$current" != main && "$current" != master ]] || { echo "Protected current branch."; continue; }
+                read -r -p "Source branch: " source
+                git -C "$ROOT" show-ref --verify --quiet "refs/heads/$source" || { echo "Branch not found."; continue; }
+                confirm "MERGE $source INTO $current" || continue
+                git -C "$ROOT" merge --no-ff "$source"
+                ;;
+            7)
+                read -r -p "Tag name: " tag
+                read -r -p "Tag message: " msg
+                confirm "CREATE TAG $tag" || continue
+                git -C "$ROOT" tag -a "$tag" -m "$msg"
+                ;;
+            8)
+                if git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+                    echo "Already initialized."
+                else
+                    git -C "$ROOT" init -b platform/bootstrap
+                fi
+                ;;
+            0) return ;;
+            *) echo "Invalid selection." ;;
+        esac
+        pause
+    done
+}
+github_menu() {
+    command -v gh >/dev/null 2>&1 || { echo "Install GitHub CLI through dependency menu."; return; }
+    while true; do
+        echo
+        echo "GITHUB"
+        echo "1. Authentication status"
+        echo "2. Create private GitHub repository"
+        echo "3. List remotes"
+        echo "4. Fetch after preflight"
+        echo "5. Fast-forward-only pull after preflight"
+        echo "6. Push branch (exact allowlist required)"
+        echo "7. Create pull request"
+        echo "8. List pull requests"
+        echo "9. Merge pull request"
+        echo "10. View repository"
+        echo "0. Back"
+        read -r -p "> " c
+        case "$c" in
+            1) gh auth status ;;
+            2)
+                read -r -p "Owner/repository: " slug
+                [[ "$slug" == */* ]] || { echo "Expected owner/repository."; continue; }
+                owner="${slug%%/*}"
+                [[ "$owner" != derekross ]] || { echo "Blocked owner."; continue; }
+                confirm "CREATE PRIVATE REPOSITORY $slug" || continue
+                gh repo create "$slug" --private
+                ;;
+            3) git -C "$ROOT" remote -v ;;
+            4)
+                remote_preflight origin || continue
+                confirm "FETCH ORIGIN" || continue
+                git -C "$ROOT" fetch origin --prune
+                ;;
+            5)
+                remote_preflight origin || continue
+                confirm "PULL ORIGIN FAST FORWARD ONLY" || continue
+                git -C "$ROOT" pull --ff-only origin
+                ;;
+            6)
+                remote_preflight origin || continue
+                branch="$(git -C "$ROOT" branch --show-current)"
+                [[ -n "$branch" && "$branch" != main && "$branch" != master ]] || { echo "Protected or detached branch."; continue; }
+                push_url="$(git -C "$ROOT" remote get-url --push origin)"
+                slug="${push_url##*:}"
+                slug="${slug%.git}"
+                slug="${slug#https://github.com/}"
+                push_allowed "$slug" || { echo "Exact destination not allowlisted: $slug"; continue; }
+                confirm "PUSH $branch TO $slug" || continue
+                git -C "$ROOT" push -u origin "$branch"
+                ;;
+            7)
+                remote_preflight origin || continue
+                slug="$(remote_slug)" || { echo "Remote identity check failed."; continue; }
+                branch="$(git -C "$ROOT" branch --show-current)"
+                [[ -n "$branch" && "$branch" != main && "$branch" != master ]] || { echo "Use a contribution branch."; continue; }
+                [[ -z "$(git -C "$ROOT" status --porcelain)" ]] || { echo "Commit or safely preserve worktree changes before PR creation."; continue; }
+                read -r -p "PR base branch: " base
+                [[ "$base" =~ ^[A-Za-z0-9._/-]+$ && "$base" != "$branch" ]] || { echo "Invalid or identical base branch."; continue; }
+                echo "Repository=$slug"
+                echo "Head=$branch"
+                echo "Base=$base"
+                confirm "CREATE PR IN $slug FROM $branch TO $base" || continue
+                gh pr create --repo "$slug" --base "$base" --head "$branch" --fill
+                ;;
+            8) gh pr list ;;
+            9)
+                remote_preflight origin || continue
+                slug="$(remote_slug)" || { echo "Remote identity check failed."; continue; }
+                read -r -p "PR number: " number
+                [[ "$number" =~ ^[0-9]+$ ]] || continue
+                pr_json="$(gh pr view "$number" --repo "$slug" --json url,state,baseRefName,headRefName)" || continue
+                pr_url="$(printf '%s' "$pr_json" | jq -r '.url')"
+                pr_state="$(printf '%s' "$pr_json" | jq -r '.state')"
+                pr_base="$(printf '%s' "$pr_json" | jq -r '.baseRefName')"
+                pr_head="$(printf '%s' "$pr_json" | jq -r '.headRefName')"
+                [[ "$pr_url" == "https://github.com/$slug/pull/$number" ]] || {
+                    echo "PR URL does not match configured origin."
+                    continue
+                }
+                [[ "$pr_state" == OPEN ]] || { echo "PR is not open."; continue; }
+                [[ -n "$pr_head" && -n "$pr_base" && "$pr_head" != "$pr_base" ]] || {
+                    echo "PR branch metadata is invalid."
+                    continue
+                }
+                echo "PR=$pr_url"
+                echo "HEAD=$pr_head"
+                echo "BASE=$pr_base"
+                confirm "MERGE PR $slug#$number ($pr_head TO $pr_base)" || continue
+                gh pr merge "$number" --repo "$slug"
+                ;;
+            10) gh repo view ;;
+            0) return ;;
+            *) echo "Invalid selection." ;;
+        esac
+        pause
+    done
+}
+dependency_menu() {
+    while true; do
+        echo
+        echo "DEPENDENCIES — PLATFORM=$RUNTIME_PLATFORM"
+        echo "1. Inspect installed tools"
+        echo "2. Install platform packages (explicit confirmation)"
+        echo "0. Back"
+        read -r -p "> " c
+        case "$c" in
+            1)
+                for t in bash python3 git gh sqlite3 jq tar gzip sha256sum diff; do
+                    printf '%-12s' "$t"
+                    command -v "$t" || echo MISSING
+                done
+                ;;
+            2)
+                case "$RUNTIME_PLATFORM" in
+                    termux)
+                        command -v pkg >/dev/null 2>&1 || {
+                            echo "Termux pkg is unavailable."
+                            continue
+                        }
+                        packages=(bash git python gh sqlite jq tar gzip coreutils diffutils)
+                        echo "Termux packages: ${packages[*]}"
+                        confirm "INSTALL TERMUX PACKAGES ${packages[*]}" || continue
+                        pkg install "${packages[@]}"
+                        ;;
+                    wsl)
+                        command -v apt-get >/dev/null 2>&1 || {
+                            echo "apt-get is unavailable."
+                            continue
+                        }
+                        command -v sudo >/dev/null 2>&1 || {
+                            echo "sudo is unavailable; no installation attempted."
+                            continue
+                        }
+                        packages=(bash python3 git sqlite3 jq tar gzip coreutils diffutils)
+                        if command -v apt-cache >/dev/null 2>&1 &&
+                           apt-cache show gh >/dev/null 2>&1; then
+                            packages+=(gh)
+                        else
+                            echo "GitHub CLI package 'gh' is not available in configured apt sources."
+                            echo "No third-party repository will be added automatically."
+                        fi
+                        echo "WSL packages: ${packages[*]}"
+                        echo "This uses the existing apt sources; it does not run apt-get update."
+                        confirm "INSTALL WSL PACKAGES ${packages[*]}" || continue
+                        sudo apt-get install "${packages[@]}"
+                        ;;
+                    *)
+                        echo "Unknown platform. Package installation is disabled."
+                        ;;
+                esac
+                ;;
+            0) return ;;
+            *) echo "Invalid selection." ;;
+        esac
+        pause
+    done
+}
+research_menu() {
+    while true; do
+        echo
+        echo "RESEARCH DOCUMENTATION"
+        echo "1. Husky / Tensor"
+        echo "2. Firmware / LDFW"
+        echo "3. Trusty / TZSW"
+        echo "4. AoC"
+        echo "5. Seedvault"
+        echo "6. U-Boot / bare metal"
+        echo "7. Show research paths"
+        echo "0. Back"
+        read -r -p "> " c
+        case "$c" in
+            1) "${EDITOR:-vi}" "$ROOT/research/husky/NOTES.md" ;;
+            2) "${EDITOR:-vi}" "$ROOT/research/ldfw/NOTES.md" ;;
+            3) "${EDITOR:-vi}" "$ROOT/research/trusty/NOTES.md" ;;
+            4) "${EDITOR:-vi}" "$ROOT/research/aoc/NOTES.md" ;;
+            5) "${EDITOR:-vi}" "$ROOT/research/seedvault/NOTES.md" ;;
+            6) "${EDITOR:-vi}" "$ROOT/research/uboot/NOTES.md" ;;
+            7) find "$ROOT/research" -maxdepth 2 -type d -print ;;
+            0) return ;;
+            *) echo "Invalid selection." ;;
+        esac
+        pause
+    done
+}
+documentation_menu() {
+    while true; do
+        echo
+        echo "DOCUMENTATION"
+        echo "1. Integration manual"
+        echo "2. Architecture"
+        echo "3. Code references"
+        echo "4. Recovery protocol"
+        echo "5. Evidence register"
+        echo "6. Generate live path inventory"
+        echo "0. Back"
+        read -r -p "> " c
+        case "$c" in
+            1) "${PAGER:-less}" "$ROOT/INTEGRATION-MANUAL.md" ;;
+            2) "${PAGER:-less}" "$ROOT/ARCHITECTURE.md" ;;
+            3) "${PAGER:-less}" "$ROOT/docs/code-references/KNOWN-CODE-REFERENCES.md" ;;
+            4) "${PAGER:-less}" "$ROOT/docs/recovery/RECOVERY-PROTOCOL.md" ;;
+            5) "${PAGER:-less}" "$ROOT/docs/evidence/EVIDENCE-REGISTER.md" ;;
+            6)
+                report="$ROOT/reports/live-path-inventory-$STAMP.md"
+                {
+                    echo "# Live Path Inventory"
+                    date -u
+                    for p in "$INDEXER" "$INDEX_ROOT" "$PRODUCTION_MANAGER" "$CANDIDATE_MANAGER" "$PRODUCTION_DATABASE" "$PROJECTION_WORKSPACE"; do
+                        echo
+                        echo "## $p"
+                        if [[ -e "$p" ]]; then
+                            ls -ld "$p"
+                            [[ -f "$p" ]] && sha256sum "$p" || true
+                        else
+                            echo "MISSING"
+                        fi
+                    done
+                } > "$report"
+                cat "$report"
+                ;;
+            0) return ;;
+            *) echo "Invalid selection." ;;
+        esac
+        pause
+    done
+}
+audit() {
+    local report="$ROOT/reports/platform-audit-$STAMP.txt"
+    {
+        echo "PIXEL/TENSOR PLATFORM AUDIT"
+        date -u
+        echo "ROOT=$ROOT"
+        for p in "$INDEXER" "$INDEX_ROOT" "$PRODUCTION_MANAGER" "$CANDIDATE_MANAGER" "$PRODUCTION_DATABASE" "$PROJECTION_WORKSPACE"; do
+            echo
+            echo "PATH=$p"
+            if [[ -e "$p" ]]; then ls -ld "$p"; [[ -f "$p" ]] && sha256sum "$p" || true
+            else echo "MISSING"; fi
+        done
+        echo
+        for t in bash python3 git gh sqlite3 jq tar gzip sha256sum diff; do
+            printf '%-12s' "$t"
+            command -v "$t" || true
+        done
+        echo
+        git -C "$ROOT" status --short --branch
+        git -C "$ROOT" remote -v
+    } | tee "$report"
+    echo "AUDIT_REPORT=$report"
+}
+main() {
+    while true; do
+        echo
+        echo "=================================================="
+        echo " PIXEL / TENSOR ENGINEERING PLATFORM"
+        echo "=================================================="
+        echo "1. Evidence indexing"
+        echo "2. Provenance / retraction"
+        echo "3. Validation / integrity"
+        echo "4. Recovery documentation"
+        echo "5. Husky / firmware / Seedvault / U-Boot research"
+        echo "6. Local Git management"
+        echo "7. GitHub management"
+        echo "8. Dependency management"
+        echo "9. Documentation / integration"
+        echo "10. Full platform audit"
+        echo "0. Exit"
+        read -r -p "> " c
+        case "$c" in
+            1) index_menu ;;
+            2) provenance_menu ;;
+            3) validation_menu ;;
+            4) "${PAGER:-less}" "$ROOT/docs/recovery/RECOVERY-PROTOCOL.md" ;;
+            5) research_menu ;;
+            6) local_git_menu ;;
+            7) github_menu ;;
+            8) dependency_menu ;;
+            9) documentation_menu ;;
+            10) audit; pause ;;
+            0) echo "Session log: $LOG"; exit 0 ;;
+            *) echo "Invalid selection." ;;
+        esac
+    done
+}
+main

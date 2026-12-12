@@ -1,3 +1,0 @@
-requested=19
-verified_pass=19
-not_verified_or_mismatch=0

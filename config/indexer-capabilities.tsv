@@ -1,0 +1,12 @@
+capability	shared_or_device_specific	status
+source-discovery	shared	pending-interface-inspection
+release-metadata	shared	pending-interface-inspection
+archive-inventory	shared	pending-interface-inspection
+firmware-hashing	shared	pending-interface-inspection
+partition-inventory	device-specific	pending-interface-inspection
+boot-chain-analysis	device-specific	pending-interface-inspection
+kernel-analysis	device-specific	pending-interface-inspection
+hardware-inventory	device-specific	pending-interface-inspection
+security-subsystem-analysis	device-specific	pending-interface-inspection
+cross-device-comparison	shared	scaffolded
+provenance	shared	pending-interface-inspection

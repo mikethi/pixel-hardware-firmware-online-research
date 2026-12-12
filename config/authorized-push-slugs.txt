@@ -1,0 +1,2 @@
+# Empty by default: no push destination is currently authorized.
+# Add an exact owner/repository slug only after explicitly deciding to authorize it.
