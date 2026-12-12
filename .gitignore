@@ -1,12 +1,46 @@
-logs/*
-reports/*
-backups/*
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
+*secrets*
+*.token
+*.tokens
+
+# Local databases
+*.sqlite
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
-.env
-*.token
-*.pem
-*.key
+*.db
+*.db-wal
+*.db-shm
+*.wal
+*.shm
+
+# Runtime and build artifacts
 __pycache__/
 *.pyc
+.cache/
+.pytest_cache/
+node_modules/
+tmp/
+temp/
+out/
+build/
+dist/
+
+# Local operational output
+logs/*
+reports/*
+backups/*
+
+# Proprietary firmware and binary payloads
+*.img
+*.elf
+*.so
+*.apk
+*.bin

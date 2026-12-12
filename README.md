@@ -12,7 +12,16 @@ SQLite databases, firmware images, or project repositories.
 
 ```bash
 "$HOME/pixel-tensor-engineering/bin/pixel-tensor"
-5. Full record-multiset equivalence.
+```
+
+## Validation criteria
+
+- Full record-multiset equivalence.
+- Duplicate multiplicity preservation.
+- Disposable apply and restore.
+- Crash injection and intent reconciliation.
+- Recovery idempotence.
+- Production source and database hash comparisons.
 6. Duplicate multiplicity preservation.
 7. Disposable apply and restore.
 8. Crash injection and intent reconciliation.
